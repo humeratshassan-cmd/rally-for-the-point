@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+    <title>Rally for the Point</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+    <button class="brand" onclick="home()">
+        <svg width="36" height="34" viewBox="0 0 40 36"
+             fill="currentColor">
+            <path d="M2 28 15 8h7L9 28zm11 0L26 8h7L20 28zm11 0 10-15 4 6-6 9z"/>
+        </svg>
+        RALLY
+    </button>
+
+    <nav>
+        <button onclick="show('help')">
+            How to play
+        </button>
+
+        <button id="editBtn" hidden onclick="show('unlock')">
+            Edit questions
+        </button>
+    </nav>
+</header>
+
+<main>
+
+    <!-- HOMEPAGE -->
+
+    <section id="home" class="hero">
+
+        <div class="copy">
+
+            <div class="eyebrow">
+                <i></i>
+                LEE CHONG WEI / BADMINTON TRIVIA
+            </div>
+
+            <h1>
+                Rally for<br>
+                the <em>Point</em>
+            </h1>
+
+            <p>
+                Win the rally. Answer a question about
+                Lee Chong Wei to earn the point.
+                First to five wins.
+            </p>
+
+            <div class="buttons">
+
+                <button class="hot"
+                        onclick="setup('practice')">
+                    Practice <b>↗</b>
+                </button>
+
+                <button class="line"
+                        onclick="setup('host')">
+                    Host Singles
+                </button>
+
+                <button class="line"
+                        onclick="setup('join')">
+                    Join Room
+                </button>
+
+            </div>
+        </div>
+
+        <!-- SHUTTLECOCK GRAPHIC -->
+
+        <svg class="art" viewBox="0 0 550 550"
+             aria-hidden="true">
+
+            <defs>
+                <linearGradient id="feather"
+                                x2="0.9" y2=".1">
+                    <stop stop-color="#a1c4a8"/>
+                    <stop offset=".55" stop-color="#fffce9"/>
+                    <stop offset="1" stop-color="#d3e5cb"/>
+                </linearGradient>
+
+                <linearGradient id="base">
+                    <stop stop-color="#99af99"/>
+                    <stop offset=".6" stop-color="#fffce9"/>
+                    <stop offset="1" stop-color="#d2dbbb"/>
+                </linearGradient>
+
+                <pattern id="dots"
+                         width="10"
+                         height="10"
+                         patternUnits="userSpaceOnUse">
+                    <circle cx="5" cy="5" r="1.5"
+                            fill="#d7ff60" opacity=".29"/>
+                </pattern>
+
+                <path id="plume"
+                      d="M0 7L-26-167Q-30-218 0-251Q30-224 27-174L3 7Z"
+                      fill="url(#feather)"
+                      stroke="#244e40"
+                      stroke-width="2"/>
+
+                <g id="fin">
+                    <use href="#plume"/>
+                    <path d="M0-239V21M0-173l-23-23m23 45-24-24m24 46-21-21m21-35 24-24M0-163l25-25M0-141l22-22"
+                          fill="none"
+                          stroke="#63846e"
+                          stroke-width="2"/>
+                </g>
+            </defs>
+
+            <circle cx="275" cy="272" r="218"
+                    fill="#144837"/>
+
+            <circle cx="275" cy="272" r="244"
+                    stroke="#4d7361"
+                    fill="none"
+                    stroke-dasharray="2 9"
+                    stroke-width="2"/>
+
+            <path d="M27 368 358 26h147L134 468Z"
+                  fill="url(#dots)"/>
+
+            <path d="M5 458 514 89 258 321 545 130 107 502 233 362Z"
+                  fill="#bbff57"/>
+
+            <path d="M258 488 500 281M67 305 290 85"
+                  stroke="#a4e958"
+                  stroke-width="3"/>
+
+            <g transform="translate(210 334) rotate(43) scale(1.24)">
+
+                <g fill="none" stroke="#dff7cb" stroke-width="4">
+                    <path d="M-34 20-89-151M-24 20-60-160M-14 20-29-160M0 20V-160M14 20 29-160M24 20 60-160M34 20 89-151"/>
+                </g>
+
+                <g transform="translate(-32) rotate(-23)">
+                    <use href="#fin"/>
+                </g>
+
+                <g transform="translate(32) rotate(23)">
+                    <use href="#fin"/>
+                </g>
+
+                <g transform="translate(-20) rotate(-15)">
+                    <use href="#fin"/>
+                </g>
+
+                <g transform="translate(20) rotate(15)">
+                    <use href="#fin"/>
+                </g>
+
+                <g transform="translate(-10) rotate(-7)">
+                    <use href="#fin"/>
+                </g>
+
+                <g transform="translate(10) rotate(7)">
+                    <use href="#fin"/>
+                </g>
+
+                <use href="#fin"/>
+
+                <path d="M-64-70 Q0-51 64-70M-58-53 Q0-34 58-53"
+                      stroke="#264838"
+                      stroke-width="8"
+                      fill="none"/>
+
+                <path d="M-64-72 Q0-53 64-72M-58-55 Q0-36 58-55"
+                      stroke="#e9f4d5"
+                      stroke-width="4"
+                      fill="none"/>
+
+                <path d="M-39-5H39V26a39 39 0 0 1-78 0Z"
+                      fill="url(#base)"
+                      stroke="#284b38"
+                      stroke-width="2"/>
+
+                <path d="M-39 4Q0 10 39 4V21Q0 27-39 21Z"
+                      fill="#103829"/>
+
+                <path d="M-39 8Q0 14 39 8"
+                      stroke="#cff970"
+                      stroke-width="3"
+                      fill="none"/>
+            </g>
+        </svg>
+    </section>
+
+    <!-- MATCH SETTINGS -->
+
+    <section class="panel" id="setup" hidden>
+
+        <button class="back" onclick="home()">
+            ← Menu
+        </button>
+
+        <h2 id="modeTitle"></h2>
+
+        <form id="form">
+
+            <label>
+                Nickname
+                <input id="nickname"
+                       maxlength="15"
+                       placeholder="Player"
+                       autocomplete="off">
+            </label>
+
+            <label id="codeLabel">
+                Room Code
+                <input id="code"
+                       maxlength="6"
+                       placeholder="ABC234"
+                       autocomplete="off">
+            </label>
+
+            <label id="levelLabel">
+                Difficulty
+                <select id="level">
+                    <option>Easy</option>
+                    <option>Medium</option>
+                    <option>Hard</option>
+                </select>
+            </label>
+
+            <div id="times" class="pair">
+
+                <label>
+                    Match Length
+
+                    <select id="minutes">
+                        <option value="5">5 Minutes</option>
+                        <option value="10">10 Minutes</option>
+                        <option value="0">Unlimited</option>
+                    </select>
+                </label>
+
+                <label>
+                    Question Time (seconds)
+
+                    <select id="seconds">
+                        <option>10</option>
+                        <option selected>15</option>
+                        <option>20</option>
+                    </select>
+                </label>
+
+            </div>
+
+            <button class="hot" id="submit">
+                Play
+            </button>
+
+        </form>
+    </section>
+
+    <!-- MULTIPLAYER INFORMATION -->
+
+    <section class="panel" id="local" hidden>
+
+        <h2>Play with a friend</h2>
+
+        <p>
+            This copy runs solo practice.
+            For a live room, run node script.js
+            in the game folder on one laptop.
+            Both players open the server address
+            in their browsers.
+        </p>
+
+        <button class="hot" onclick="setup('practice')">
+            Practice
+        </button>
+
+        <button class="line" onclick="home()">
+            Back
+        </button>
+
+    </section>
+
+    <!-- HOW TO PLAY -->
+
+    <section class="panel" id="help" hidden>
+
+        <button class="back" onclick="home()">
+            ← Menu
+        </button>
+
+        <h2>How to Play</h2>
+
+        <p>
+            Call the coin toss. The winner chooses
+            whether to serve, receive or select
+            an end of the court.
+        </p>
+
+        <h3>Controls</h3>
+
+        <p>
+            <strong>A / D</strong> — Move left and right<br>
+            <strong>W</strong> — Jump<br>
+            <strong>Space</strong> — Serve<br>
+            <strong>J</strong> — Smash<br>
+            <strong>K</strong> — Drop<br>
+            <strong>L</strong> — Clear
+        </p>
+
+        <p>
+            Mobile players can use the buttons
+            underneath the court.
+        </p>
+
+        <h3>Gameplay</h3>
+
+        <p>
+            Move towards the landing indicator.
+            When it turns green, hit the shuttlecock.
+            Every successful shot lands in bounds.
+        </p>
+
+        <h3>Scoring</h3>
+
+        <p>
+            Win a rally to earn a trivia question.
+            A correct answer earns one point.
+            An incorrect answer earns zero points.
+            The rally winner serves next.
+        </p>
+
+        <h3>Winning</h3>
+
+        <p>
+            First to five points wins.
+            If time expires during a tie,
+            the next earned point wins.
+        </p>
+
+        <button class="hot" onclick="home()">
+            Got it!
+        </button>
+
+    </section>
+
+    <!-- GAME SCREEN -->
+
+    <section id="play" hidden>
+
+        <div class="bar">
+
+            <button onclick="leave()">
+                ← Exit
+            </button>
+
+            <span id="room"></span>
+            <span id="clock"></span>
+
+        </div>
+
+        <!-- COIN TOSS, TRIVIA AND RESULTS -->
+
+        <div id="stage" class="panel" hidden></div>
+
+        <!-- BADMINTON COURT -->
+
+        <div id="arena" hidden>
+
+            <canvas id="court"
+                    width="1100"
+                    height="500"
+                    aria-label="Singles badminton game">
+            </canvas>
+
+            <!-- MOBILE CONTROLS -->
+
+            <div id="controls">
+
+                <button data-a="back">←</button>
+
+                <button data-a="forward">→</button>
+
+                <button data-a="jump">Jump</button>
+
+                <button data-a="smash">Smash</button>
+
+                <button data-a="drop">Drop</button>
+
+                <button data-a="clear">Clear</button>
+
+                <button data-a="serve" class="hot">
+                    Serve
+                </button>
+
+            </div>
+
+            <small>
+                Move A / D · Jump W · Smash J ·
+                Drop K · Clear L · Serve Space
+            </small>
+
+        </div>
+    </section>
+
+    <!-- ADMIN LOGIN -->
+
+    <section class="panel" id="unlock" hidden>
+
+        <button class="back" onclick="home()">
+            ← Menu
+        </button>
+
+        <h2>Question Editor</h2>
+
+        <label>
+            Private key from the server window
+
+            <input id="key"
+                   type="password"
+                   autocomplete="off">
+        </label>
+
+        <button class="hot" onclick="openEditor()">
+            Unlock
+        </button>
+
+    </section>
+
+    <!-- QUESTION EDITOR -->
+
+    <section class="panel" id="editor" hidden>
+
+        <button class="back" onclick="lock()">
+            ← Lock Editor
+        </button>
+
+        <h2>Question Bank</h2>
+
+        <select id="list" aria-label="Question"></select>
+
+        <form id="editForm"></form>
+
+    </section>
+
+    <div id="notice" role="status"></div>
+
+</main>
+
+<footer>
+    <span>BADMINTON / SINGLES</span>
+    <span>01 COURT · 05 POINTS</span>
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+</html>
