@@ -130,7 +130,7 @@ function match(config, bank, practice) {
         s.ball={x:f.x+(f.goal-f.x)*u,y:f.top+((u<f.net?f.y:410)-f.top)*fraction**2};
         for(let i=0;i<2;i++){
             const p=players[i],left=onLeft(i),low=left?55:565;
-            let speed=p.dir*375;
+            let speed=p.dir*420;
             if(practice&&i===1){
                 let dest=s.turn===1?f.goal:(left?238:762);
                 speed=t<reaction?0:Math.sign(dest-p.x)*Math.min([165,235,330][level],Math.abs(dest-p.x)/dt);
