@@ -42,7 +42,7 @@ function match(config, bank, practice) {
 
     function reachable(i){
         const p=players[i],b=s.ball;
-        return s.phase==='flight'&&s.turn===i&&(onLeft(i)?b.x<469:b.x>531)&&Math.abs(b.x-p.x)<98&&b.y>212-p.y&&b.y<387-p.y;
+        return s.phase==='flight'&&s.turn===i&&(onLeft(i)?b.x<469:b.x>531)&&Math.abs(b.x-p.x)<98&&b.y>212-p.y&&b.y<360-p.y;
     }
 
     function shoot(i,a){
