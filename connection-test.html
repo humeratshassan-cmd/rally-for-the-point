@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Connection Test</title>
+</head>
+<body>
+    <h1>Multiplayer Connection Test</h1>
+
+    <button onclick="host()">Host Game</button>
+    <button onclick="join()">Join Game</button>
+    <button onclick="connect()">Connect</button>
+
+    <p>Your connection code:</p>
+    <textarea id="output" rows="8" cols="40" readonly></textarea>
+
+    <p>Other player's code:</p>
+    <textarea id="input" rows="8" cols="40"></textarea>
+
+    <h2 id="status">Not connected</h2>
+
+    <script>
+        const peer = new RTCPeerConnection();
+        let channel;
+
+        function setupChannel() {
+            channel.onopen = () => {
+                document.getElementById("status").textContent =
+                    "Connected!";
+            };
+
+            channel.onclose = () => {
+                document.getElementById("status").textContent =
+                    "Disconnected";
+            };
+        }
+
+        peer.ondatachannel = event => {
+            channel = event.channel;
+            setupChannel();
+        };
+
+        peer.onicecandidate = event => {
+            if (!event.candidate) {
+                document.getElementById("output").value =
+                    JSON.stringify(peer.localDescription);
+            }
+        };
+
+        async function host() {
+            channel = peer.createDataChannel("game");
+            setupChannel();
+            await peer.setLocalDescription(
+                await peer.createOffer()
+            );
+        }
+
+        async function join() {
+            const code = document.getElementById("input").value;
+            await peer.setRemoteDescription(JSON.parse(code));
+            await peer.setLocalDescription(
+                await peer.createAnswer()
+            );
+        }
+
+        async function connect() {
+            const code = document.getElementById("input").value;
+            await peer.setRemoteDescription(JSON.parse(code));
+        }
+    </script>
+</body>
+</html>
